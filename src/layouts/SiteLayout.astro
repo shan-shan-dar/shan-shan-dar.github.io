@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { hasBody } from '../lib/projects';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../lib/site';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; active?: string; noindex?: boolean }
+const { title, description = site.description, active = 'home', noindex = false } = Astro.props;
+const showAbout = (await getCollection('pages')).some(p => p.id === 'about' && p.data.published && hasBody(p.body));
+const isPreview = import.meta.env.VERCEL_ENV === 'preview' || import.meta.env.SITE_PREVIEW === 'true';
+const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${site.name}` : `${site.name} · Minds, perception, and reasoning`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(isPreview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#faf8f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ? `${title} · ${site.name}` : site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/valley-sans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/fraunces.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-frame">
+      <Header active={active} showAbout={showAbout} />
+      <main id="main" tabindex="-1"><slot /></main>
+      <Footer showAbout={showAbout} />
+    </div>
+  </body>
+</html>

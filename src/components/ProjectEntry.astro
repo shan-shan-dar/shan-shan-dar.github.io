@@ -1,0 +1,24 @@
+---
+import TextLink from './TextLink.astro';
+import { formatPeriod, hasDetail, projectHref, type ProjectRecord } from '../lib/projects';
+interface Props { entry: ProjectRecord; view?: 'timeline' | 'index' }
+const { entry, view = 'index' } = Astro.props;
+const p = entry.data;
+const timeline = view === 'timeline';
+const fields = [
+  { text: timeline ? p.timelineStatus : p.projectsStatus, accent: ['presented', 'published'].includes(p.statusKind ?? '') },
+  { text: p.role },
+  ...(!timeline ? [{ text: p.mentorLab }, { text: p.context }, { text: formatPeriod(p) }] : []),
+].filter(f => f.text);
+---
+<article class:list={['project-entry', { 'project-card': !timeline }]} id={timeline ? undefined : p.slug} data-project={p.slug}>
+  <h3 class="entry-title">
+    {timeline || hasDetail(entry) ? <a href={projectHref(entry)}>{p.title}</a> : p.title}
+  </h3>
+  {fields.length > 0 && <div class="metadata">{fields.map(f => <span class:list={{ 'status-accent': f.accent }}>{f.text}</span>)}</div>}
+  <p class="entry-summary">{p.summary}</p>
+  {(hasDetail(entry) || p.artifacts.length > 0) && <div class="link-group artifact-links">
+    {hasDetail(entry) && <TextLink href={projectHref(entry)} label="Read project" external={false} />}
+    {p.artifacts.map(a => <TextLink href={a.href} label={a.label} />)}
+  </div>}
+</article>

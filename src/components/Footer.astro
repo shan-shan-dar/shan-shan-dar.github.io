@@ -1,0 +1,13 @@
+---
+import TextLink from './TextLink.astro';
+import site from '../lib/site';
+interface Props { showAbout?: boolean }
+const { showAbout = false } = Astro.props;
+---
+<footer class="site-footer">
+  <span>{site.name}</span>
+  <div class="link-group">
+    {showAbout && <TextLink href="/about/" label="About" size="compact" />}
+    <TextLink href={`mailto:${site.email}`} label="Email" size="compact" />
+  </div>
+</footer>

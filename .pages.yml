@@ -1,0 +1,122 @@
+media:
+  input: public/media
+  output: /media
+settings:
+  content:
+    merge: true
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    format: yaml-frontmatter
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, projectsStatus, published, featured]
+    fields:
+      - name: slug
+        label: URL slug (keep stable)
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: summary
+        label: Description and findings or progress
+        type: text
+        required: true
+      - name: role
+        type: string
+      - name: mentorLab
+        label: Mentor / lab
+        type: string
+      - name: timelineStatus
+        label: Homepage timeline status
+        type: string
+      - name: projectsStatus
+        label: Projects page status
+        type: string
+      - name: statusKind
+        label: Status emphasis
+        type: select
+        options:
+          values: [active, review, presented, published, complete]
+      - name: start
+        label: Main work start (YYYY or YYYY-MM)
+        type: string
+      - name: end
+        label: Main work end (YYYY or YYYY-MM)
+        type: string
+      - name: ongoing
+        type: boolean
+        default: false
+      - name: periodLabel
+        label: Season label, if applicable (e.g. Spring 2026)
+        type: string
+      - name: category
+        type: select
+        default: research
+        options:
+          values: [research, coursework]
+      - name: context
+        label: Course / additional context
+        type: string
+      - name: artifacts
+        label: Papers, posters and code (up to three)
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: href
+            label: HTTPS URL or /media/file.pdf
+            type: string
+            required: true
+      - name: published
+        label: Visible on website
+        type: boolean
+        default: false
+      - name: featured
+        label: Include on homepage
+        type: boolean
+        default: false
+      - name: order
+        label: Projects order (lower first)
+        type: number
+        default: 100
+      - name: homeOrder
+        label: Homepage order (lower first)
+        type: number
+        default: 100
+      - name: detailEnabled
+        label: Enable individual project page
+        type: boolean
+        default: false
+      - name: lead
+        label: Detail page opening question
+        type: text
+      - name: body
+        label: Optional project detail
+        type: rich-text
+  - name: site
+    label: Introduction and contact
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: email, type: string, required: true }
+      - { name: introName, label: Introduction name, type: string, required: true }
+      - { name: intro, label: Introduction, type: text, required: true }
+      - { name: researchDirection, label: Research direction, type: text, required: true }
+      - { name: description, label: Search description, type: text, required: true }
+      - { name: cvHref, label: CV HTTPS URL or /media/cv.pdf (leave empty to hide), type: string }
+  - name: about
+    label: About (unpublished until ready)
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text, required: true }
+      - { name: published, label: Publish About page and navigation link, type: boolean, default: false }
+      - { name: body, type: rich-text }

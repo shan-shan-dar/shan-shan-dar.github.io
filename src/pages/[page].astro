@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { hasBody } from '../lib/projects';
+import SiteLayout from '../layouts/SiteLayout.astro';
+export async function getStaticPaths() {
+  return (await getCollection('pages')).filter(p => p.data.published && hasBody(p.body)).map(entry => ({ params: { page: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'pages'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<SiteLayout title={entry.data.title} description={entry.data.description} active={entry.id}>
+  <article class="page-content"><h1 class="page-title">{entry.data.title}</h1><div class="prose about-prose"><Content /></div></article>
+</SiteLayout>

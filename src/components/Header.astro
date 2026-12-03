@@ -1,0 +1,12 @@
+---
+interface Props { active?: string; showAbout?: boolean }
+const { active = 'home', showAbout = false } = Astro.props;
+---
+<header class="site-header">
+  <a class="signature" href="/" aria-label="Darshan Shah, home">Darshan Shah</a>
+  <nav aria-label="Main navigation">
+    <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+    <a href="/projects/" aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
+    {showAbout && <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>About</a>}
+  </nav>
+</header>

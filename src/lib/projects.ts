@@ -50,8 +50,11 @@ export function formatPeriod(p: Pick<Project, 'start' | 'end' | 'ongoing' | 'per
   if (sy === ey && sm && em) return `${months[Number(sm) - 1]}–${months[Number(em) - 1]} ${sy}`;
   return `${dateLabel(p.start)}–${dateLabel(p.end)}`;
 }
+export function hasBody(body?: string): boolean {
+  return Boolean(body?.replace(/<!--[\s\S]*?-->/g, '').trim());
+}
 export function hasDetail(entry: ProjectRecord): boolean {
-  return entry.data.published && entry.data.detailEnabled && Boolean(entry.body?.trim());
+  return entry.data.published && entry.data.detailEnabled && hasBody(entry.body);
 }
 export function projectHref(entry: ProjectRecord): string {
   return hasDetail(entry) ? `/projects/${entry.data.slug}/` : `/projects/#${entry.data.slug}`;

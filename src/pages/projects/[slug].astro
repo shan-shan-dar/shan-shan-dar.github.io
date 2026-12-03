@@ -11,13 +11,13 @@ interface Props { entry: CollectionEntry<'projects'> }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const p = entry.data;
-const metadata = [p.projectsStatus, p.role, p.mentorLab, p.context, formatPeriod(p)].filter(Boolean);
+const metadata = [{ text: p.projectsStatus, status: true }, ...[p.role, p.mentorLab, p.context, formatPeriod(p)].map(text => ({ text, status: false }))].filter(f => f.text);
 ---
 <SiteLayout title={p.title} description={p.summary} active="projects">
   <article class="page-content project-detail">
     <div class="back-link"><TextLink href="/projects/" label="All projects" external={false} /></div>
     <h1 class="page-title">{p.title}</h1>
-    <div class="metadata">{metadata.map((field, index) => <span class:list={{ 'status-accent': index === 0 && ['presented', 'published'].includes(p.statusKind ?? '') }}>{field}</span>)}</div>
+    <div class="metadata">{metadata.map(field => <span class:list={{ 'status-accent': field.status && ['presented', 'published'].includes(p.statusKind ?? '') }}>{field.text}</span>)}</div>
     {p.artifacts.length > 0 && <div class="link-group artifact-links">{p.artifacts.map(a => <TextLink href={a.href} label={a.label} />)}</div>}
     {p.lead && <p class="detail-lead">{p.lead}</p>}
     <div class="prose"><Content /></div>

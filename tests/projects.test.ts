@@ -41,3 +41,7 @@ test('optional CMS fields tolerate empty values without emitting bogus metadata'
   assert.equal(p.mentorLab, '');
   assert.equal(formatPeriod(p), '');
 });
+
+test('comment-only draft bodies never enable public detail routes', () => {
+  assert.equal(hasDetail(entry({ detailEnabled: true }, '<!-- Draft -->\n  ')), false);
+});

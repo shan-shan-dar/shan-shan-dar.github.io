@@ -1,12 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
+import { hasBody } from '../lib/projects';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../lib/site';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; active?: string; noindex?: boolean }
 const { title, description = site.description, active = 'home', noindex = false } = Astro.props;
-const showAbout = (await getCollection('pages')).some(p => p.id === 'about' && p.data.published && p.body?.trim());
+const showAbout = (await getCollection('pages')).some(p => p.id === 'about' && p.data.published && hasBody(p.body));
 const isPreview = import.meta.env.VERCEL_ENV === 'preview' || import.meta.env.SITE_PREVIEW === 'true';
 const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, Astro.site);
 ---

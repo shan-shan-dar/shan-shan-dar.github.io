@@ -1,9 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { hasBody } from '../lib/projects';
 import SiteLayout from '../layouts/SiteLayout.astro';
 export async function getStaticPaths() {
-  return (await getCollection('pages')).filter(p => p.data.published && p.body?.trim()).map(entry => ({ params: { page: entry.id }, props: { entry } }));
+  return (await getCollection('pages')).filter(p => p.data.published && hasBody(p.body)).map(entry => ({ params: { page: entry.id }, props: { entry } }));
 }
 interface Props { entry: CollectionEntry<'pages'> }
 const { entry } = Astro.props;

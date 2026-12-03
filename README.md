@@ -30,15 +30,17 @@ About is drafted in `src/content/pages/about.md`. Add the actual text and set `p
 
 ## Browser editing with Pages CMS
 
-`.pages.yml` configures forms for Projects, Introduction/contact, About, and media. Open [Pages CMS](https://app.pagescms.org/), sign in with GitHub, grant access to this repository, and **select the `content` branch before editing**. Save there, review its Vercel preview, then open a pull request to `main`. Content merging is enabled so unconfigured metadata survives edits.
+`.pages.yml` configures forms for Projects, Introduction/contact, About, and media. Open the [Projects editor on the content branch](https://app.pagescms.org/github/shan-shan-dar/shan-shan-dar.github.io/content/collection/projects). Pages CMS is connected to this repository; **keep `content` selected before editing**. Save there, review its Vercel preview, then open a pull request to `main`. Content merging is enabled so unconfigured metadata survives edits.
 
-CMS access requires the account’s GitHub App authorization; the config alone does not install or authorize the app. Do not add confidential notes or unpublished artifacts to this public repository.
+The Pages CMS GitHub App is installed for this repository. Its save-to-branch workflow was verified with an unpublished drafting note. Do not add confidential notes or unpublished artifacts to this public repository.
 
 ## Hosting and previews
 
 GitHub Pages is the canonical public site. `.github/workflows/deploy.yml` verifies and deploys `main` using GitHub Actions. Repository **Settings → Pages → Source** must be **GitHub Actions**. CI runs content/type/build/link checks and browser accessibility tests on pull requests and development branches.
 
-For Vercel, import this same repository on the Hobby plan, select Astro and Node 24, and use the committed `vercel.json`. It disables automatic deployments from `main`; development branches and pull requests receive previews. Vercel responses carry `X-Robots-Tag: noindex, nofollow`; preview builds also emit noindex metadata and robots rules. Canonical URLs consistently point to GitHub Pages. No custom domain or paid plan is required.
+The [Vercel preview project](https://vercel.com/shanshandars-projects/shan-shan-dar-github-io) is connected to this repository on the Hobby plan and uses the committed `vercel.json`. A Pages CMS save on `content` was verified to trigger a successful automatic preview build. It disables automatic deployments from `main`; development branches and pull requests receive previews. Vercel responses carry `X-Robots-Tag: noindex, nofollow`; preview builds also emit noindex metadata and robots rules. Canonical URLs consistently point to GitHub Pages. No custom domain or paid plan is required.
+
+Main is protected with required pull requests and a green `check` status; owner admin bypass is retained.
 
 Regular release flow:
 

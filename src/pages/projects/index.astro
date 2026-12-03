@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectEntry from '../../components/ProjectEntry.astro';
+import { selectProjects } from '../../lib/projects';
+const projects = selectProjects(await getCollection('projects'));
+---
+<SiteLayout title="Projects" active="projects" description="Research and selected academic work by Darshan Shah in language, reasoning, perception, and neural representations.">
+  <div class="page-content">
+    <h1 class="page-title">Projects</h1>
+    <p class="intro-subtitle">Research and selected academic work in language, reasoning, perception, and neural representations.</p>
+    {[{ category: 'research', title: 'Research' }, { category: 'coursework', title: 'Coursework' }].map(group => <section class="project-group" aria-labelledby={`${group.category}-heading`}>
+      <h2 class="section-title" id={`${group.category}-heading`}>{group.title}</h2>
+      <ul class="project-list">{projects.filter(p => p.data.category === group.category).map(entry => <li><ProjectEntry entry={entry} /></li>)}</ul>
+    </section>)}
+  </div>
+</SiteLayout>

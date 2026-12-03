@@ -1,0 +1,12 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  external?: boolean;
+  size?: 'standard' | 'compact';
+}
+const { href, label, external = /^(https:|mailto:)/.test(href), size = 'standard' } = Astro.props;
+---
+<a class:list={['text-link', { 'text-link--compact': size === 'compact' }]} href={href}>
+  <span>{label}</span>{external && <span class="link-marker" aria-hidden="true">↗</span>}
+</a>
